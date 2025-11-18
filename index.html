@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vectores en el Espacio - Interactivo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Vectores en el Espacio - Aprendizaje Interactivo</h1>
+</header>
+
+<div class="main-container">
+
+    <!-- =============== MENÚ LATERAL =============== -->
+    <nav class="menu">
+        <ul>
+            <!-- Unidad 1 -->
+            <li><a href="#" onclick="toggleUnidad(1)">📘 Unidad 1: Vectores y geometría analítica</a></li>
+            <ul id="unidad1" class="submenu">
+                <li><a href="#" onclick="mostrarSubtema(0)">1. Definición de vector</a></li>
+                <li><a href="#" onclick="mostrarSubtema(1)">2. Álgebra vectorial</a></li>
+                <li><a href="#" onclick="mostrarSubtema(2)">3. Producto escalar y vectorial</a></li>
+                <li><a href="#" onclick="mostrarSubtema(3)">4. Ecuación de la recta</a></li>
+                <li><a href="#" onclick="mostrarSubtema(4)">5. Ecuación del plano</a></li>
+                <li><a href="#" onclick="mostrarSubtema(5)">6. Aplicaciones</a></li>
+            </ul>
+
+            <!-- Unidad 2 -->
+            <li><a href="#" onclick="toggleUnidad(2)">📗 Unidad 2: Curvas en el plano</a></li>
+            <ul id="unidad2" class="submenu">
+                <li><a href="#" onclick="mostrarSubtema(6)">7. Curvas planas</a></li>
+                <li><a href="#" onclick="mostrarSubtema(7)">8. Ecuaciones paramétricas</a></li>
+                <li><a href="#" onclick="mostrarSubtema(8)">9. Coordenadas polares</a></li>
+            </ul>
+        </ul>
+    </nav>
+
+    <!-- =============== CONTENIDO =============== -->
+    <div class="content-wrapper">
+        <main class="contenido">
+
+            <!-- ========== UNIDAD 1 ========== -->
+
+            <!-- Subtema 1 -->
+            <section id="subtema0" class="subtema">
+                <h2>1. Definición de vector</h2>
+
+                <p>Un <strong>vector</strong> es un objeto matemático que tiene:</p>
+                <ul>
+                    <li><strong>Magnitud</strong> (longitud).</li>
+                    <li><strong>Dirección</strong> (hacia dónde apunta).</li>
+                    <li><strong>Sentido</strong> (de inicio a fin).</li>
+                </ul>
+
+                <p>Se representa como una flecha desde un punto inicial a un punto final.</p>
+
+                <h3>Representación de vectores</h3>
+                <ul>
+                    <li>En el plano (2D): <strong>v = (x, y)</strong></li>
+                    <li>En el espacio (3D): <strong>v = (x, y, z)</strong></li>
+                </ul>
+
+                <h3>Magnitud de un vector</h3>
+                <p>En 2D: |v| = √(x² + y²)</p>
+                <p>En 3D: |v| = √(x² + y² + z²)</p>
+
+                <h3>Vector unitario</h3>
+                <p>Un vector unitario tiene magnitud 1. Si v ≠ 0:</p>
+                <p><strong>v_unit = v / |v|</strong></p>
+
+                <h3>Ejemplo teórico</h3>
+                <p>Sea v = (3, 4, 12):</p>
+                <ol>
+                    <li>Calcula 3² + 4² + 12² = 9 + 16 + 144 = 169.</li>
+                    <li>Entonces |v| = √169 = 13.</li>
+                </ol>
+
+                <h3>Ejercicio</h3>
+                <p><strong>Ejercicio 1:</strong> Calcula la magnitud del vector u = (2, 5, 6).</p>
+                <button onclick="mostrarResultado(0)">Mostrar resultado</button>
+                <p id="resultado0" class="resultado"></p>
+
+                <!-- Visualizador Tema 1: 2D + 3D -->
+                <div class="visualizador-tema">
+                    <h3>Visualizador del tema</h3>
+                    <div class="vis-controls">
+                        <button class="vis-button active" onclick="cambiarModoVisualizador(1, '2d')">Vista 2D</button>
+                        <button class="vis-button" onclick="cambiarModoVisualizador(1, '3d')">Vista 3D</button>
+                    </div>
+                    <canvas id="vis2d-1" width="260" height="260"></canvas>
+                    <div id="vis3d-1" class="vis3d"></div>
+                </div>
+            </section>
+
+            <!-- Subtema 2 -->
+            <section id="subtema1" class="subtema">
+                <h2>2. Álgebra vectorial</h2>
+
+                <p>El <strong>álgebra vectorial</strong> estudia las operaciones básicas entre vectores.</p>
+
+                <h3>Suma de vectores</h3>
+                <p>Si u = (u₁, u₂, u₃) y v = (v₁, v₂, v₃):</p>
+                <p><strong>u + v = (u₁ + v₁, u₂ + v₂, u₃ + v₃)</strong></p>
+
+                <h3>Resta de vectores</h3>
+                <p><strong>u − v = (u₁ − v₁, u₂ − v₂, u₃ − v₃)</strong></p>
+
+                <h3>Multiplicación por escalar</h3>
+                <p>Sea k un número real (escalar):</p>
+                <p><strong>k · v = (k v₁, k v₂, k v₃)</strong></p>
+
+                <h3>Propiedades importantes</h3>
+                <ul>
+                    <li>Conmutativa: u + v = v + u</li>
+                    <li>Asociativa: (u + v) + w = u + (v + w)</li>
+                    <li>Distributiva: k(u + v) = ku + kv</li>
+                </ul>
+
+                <h3>Ejemplo</h3>
+                <p>u = (1, 2, 3), v = (4, 0, −1)</p>
+                <p>u + v = (5, 2, 2)</p>
+
+                <h3>Ejercicio</h3>
+                <p><strong>Ejercicio 2:</strong> Calcula u − v para u = (3, 1, 4) y v = (1, 2, 0).</p>
+                <button onclick="mostrarResultado(1)">Mostrar resultado</button>
+                <p id="resultado1" class="resultado"></p>
+
+                <!-- Visualizador Tema 2: u, v y u+v en 2D -->
+                <div class="visualizador-tema">
+                    <h3>Visualizador del tema</h3>
+                    <canvas id="vis2d-2" width="260" height="260"></canvas>
+                </div>
+            </section>
+
+            <!-- Subtema 3 -->
+            <section id="subtema2" class="subtema">
+                <h2>3. Producto escalar y vectorial</h2>
+
+                <h3>Producto escalar</h3>
+                <p>Para u = (u₁,u₂,u₃) y v = (v₁,v₂,v₃):</p>
+                <p><strong>u · v = u₁v₁ + u₂v₂ + u₃v₃</strong></p>
+                <p>También se puede escribir como:</p>
+                <p><strong>u · v = |u||v| cos(θ)</strong>, donde θ es el ángulo entre u y v.</p>
+
+                <p>Si u · v &gt; 0 → ángulo agudo.</p>
+                <p>Si u · v &lt; 0 → ángulo obtuso.</p>
+                <p>Si u · v = 0 → vectores perpendiculares.</p>
+
+                <h3>Producto vectorial</h3>
+                <p>En 3D, u × v es un vector perpendicular a u y v:</p>
+                <p><strong>u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁)</strong></p>
+
+                <h3>Ejercicio</h3>
+                <p><strong>Ejercicio 3:</strong> Calcula el producto escalar u · v para u = (2, 1, 3) y v = (1, 4, 2).</p>
+                <button onclick="mostrarResultado(2)">Mostrar resultado</button>
+                <p id="resultado2" class="resultado"></p>
+
+                <!-- Visualizador Tema 3: ángulo entre 2 vectores en 2D -->
+                <div class="visualizador-tema">
+                    <h3>Visualizador del tema</h3>
+                    <canvas id="vis2d-3" width="260" height="260"></canvas>
+                </div>
+            </section>
+
+            <!-- Subtema 4 -->
+            <section id="subtema3" class="subtema">
+                <h2>4. Ecuación de la recta en el espacio</h2>
+
+                <p>Una recta en el espacio se puede describir mediante un punto y un vector director.</p>
+
+                <h3>Forma vectorial</h3>
+                <p>Sea P₀ = (x₀, y₀, z₀) y v = (a, b, c):</p>
+                <p><strong>r(t) = P₀ + t · v</strong></p>
+
+                <h3>Forma paramétrica</h3>
+                <p>x = x₀ + a t</p>
+                <p>y = y₀ + b t</p>
+                <p>z = z₀ + c t</p>
+
+                <h3>Ejercicio</h3>
+                <p><strong>Ejercicio 4:</strong> Encuentra la recta que pasa por (0, 1, 2) con vector director (1, 2, 1). Escríbela en forma paramétrica.</p>
+                <button onclick="mostrarResultado(3)">Mostrar resultado</button>
+                <p id="resultado3" class="resultado"></p>
+
+                <!-- Visualizador Tema 4: recta en 3D -->
+                <div class="visualizador-tema">
+                    <h3>Visualizador del tema</h3>
+                    <div class="vis-controls">
+                        <button class="vis-button active" onclick="cambiarModoVisualizador(4, '3d')">Vista 3D</button>
+                    </div>
+                    <div id="vis3d-4" class="vis3d"></div>
+                </div>
+            </section>
+
+            <!-- Subtema 5 -->
+            <section id="subtema4" class="subtema">
+                <h2>5. Ecuación del plano</h2>
+
+                <p>Un plano queda determinado por un punto P₀ = (x₀, y₀, z₀) y un vector normal n = (a, b, c).</p>
+
+                <h3>Forma punto-normal</h3>
+                <p><strong>a(x − x₀) + b(y − y₀) + c(z − z₀) = 0</strong></p>
+
+                <h3>Forma general</h3>
+                <p>Al desarrollar:</p>
+                <p><strong>a x + b y + c z + d = 0</strong></p>
+
+                <h3>Ejemplo</h3>
+                <p>P₀ = (1, 0, 0), n = (1, 2, 3) → x + 2y + 3z − 1 = 0.</p>
+
+                <h3>Ejercicio</h3>
+                <p><strong>Ejercicio 5:</strong> Encuentra la ecuación del plano que pasa por (0, 1, 2) con vector normal (2, 1, −1).</p>
+                <button onclick="mostrarResultado(4)">Mostrar resultado</button>
+                <p id="resultado4" class="resultado"></p>
+
+                <!-- Visualizador Tema 5: plano en 3D -->
+                <div class="visualizador-tema">
+                    <h3>Visualizador del tema</h3>
+                    <div class="vis-controls">
+                        <button class="vis-button active" onclick="cambiarModoVisualizador(5, '3d')">Vista 3D</button>
+                    </div>
+                    <div id="vis3d-5" class="vis3d"></div>
+                </div>
+            </section>
+
+            <!-- Subtema 6 -->
+            <section id="subtema5" class="subtema">
+                <h2>6. Aplicaciones de los vectores</h2>
+
+                <p>Los vectores aparecen en muchas áreas de la ciencia y la ingeniería:</p>
+
+                <h3>Física</h3>
+                <ul>
+                    <li><strong>Fuerza:</strong> dirección y magnitud de empujes o jalones.</li>
+                    <li><strong>Velocidad:</strong> rapidez y dirección del movimiento.</li>
+                    <li><strong>Aceleración:</strong> cambio de velocidad con el tiempo.</li>
+                </ul>
+
+                <h3>Ingeniería</h3>
+                <ul>
+                    <li>Modelado de estructuras.</li>
+                    <li>Análisis de tensiones y deformaciones.</li>
+                </ul>
+
+                <h3>Gráficos por computadora</h3>
+                <ul>
+                    <li>Representación de posiciones en 3D.</li>
+                    <li>Cálculo de normales para iluminación.</li>
+                </ul>
+
+                <h3>Ejercicio</h3>
+                <p><strong>Ejercicio 6:</strong> Dadas las fuerzas F₁ = (1, 4, 2) y F₂ = (3, 0, 5), calcula la fuerza resultante F = F₁ + F₂.</p>
+                <button onclick="mostrarResultado(5)">Mostrar resultado</button>
+                <p id="resultado5" class="resultado"></p>
+
+                <!-- Visualizador Tema 6: vectores “aleatorios” en 3D -->
+                <div class="visualizador-tema">
+                    <h3>Visualizador del tema</h3>
+                    <div class="vis-controls">
+                        <button class="vis-button active" onclick="cambiarModoVisualizador(6, '3d')">Vista 3D</button>
+                    </div>
+                    <div id="vis3d-6" class="vis3d"></div>
+                </div>
+            </section>
+
+            <!-- ========== UNIDAD 2 ========== -->
+
+            <!-- Subtema 7 -->
+            <section id="subtema6" class="subtema">
+                <h2>7. Curvas planas</h2>
+
+                <p>Una <strong>curva plana</strong> es el conjunto de puntos (x, y) que describen una trayectoria en el plano.</p>
+
+                <h3>Tipos de curvas</h3>
+                <ul>
+                    <li><strong>Rectas</strong></li>
+                    <li><strong>Parábolas:</strong> y = ax² + bx + c</li>
+                    <li><strong>Circunferencias:</strong> x² + y² = r²</li>
+                    <li><strong>Elipses e hipérbolas:</strong> curvas cónicas</li>
+                </ul>
+
+                <h3>Curvas abiertas y cerradas</h3>
+                <ul>
+                    <li><strong>Curva abierta:</strong> no regresa a su punto inicial (ej. parábola).</li>
+                    <li><strong>Curva cerrada:</strong> comienza y termina en el mismo punto (ej. circunferencia).</li>
+                </ul>
+
+                <h3>Ejercicio</h3>
+                <p><strong>Ejercicio 7:</strong> La curva y = x², ¿es una curva abierta o cerrada? Justifica brevemente.</p>
+                <button onclick="mostrarResultado(6)">Mostrar resultado</button>
+                <p id="resultado6" class="resultado"></p>
+
+                <!-- Visualizador Tema 7: parábola general en 2D -->
+                <div class="visualizador-tema">
+                    <h3>Visualizador del tema</h3>
+                    <canvas id="vis2d-7" width="260" height="260"></canvas>
+                </div>
+            </section>
+
+            <!-- Subtema 8 -->
+            <section id="subtema7" class="subtema">
+                <h2>8. Ecuaciones paramétricas</h2>
+
+                <p>Una curva puede describirse mediante un parámetro t, definiendo:</p>
+                <p><strong>x = x(t), y = y(t)</strong></p>
+
+                <h3>Ejemplo: circunferencia de radio r</h3>
+                <p>x(t) = r cos(t)</p>
+                <p>y(t) = r sin(t)</p>
+
+                <h3>Ejemplo: recta en el plano</h3>
+                <p>Si pasa por (x₀, y₀) con dirección (a, b):</p>
+                <p>x(t) = x₀ + a t</p>
+                <p>y(t) = y₀ + b t</p>
+
+                <h3>Ejercicio</h3>
+                <p><strong>Ejercicio 8:</strong> Escribe las ecuaciones paramétricas de la recta que pasa por (1, 2) y tiene vector dirección (3, 1).</p>
+                <button onclick="mostrarResultado(7)">Mostrar resultado</button>
+                <p id="resultado7" class="resultado"></p>
+
+                <!-- Visualizador Tema 8: circunferencia paramétrica -->
+                <div class="visualizador-tema">
+                    <h3>Visualizador del tema</h3>
+                    <canvas id="vis2d-8" width="260" height="260"></canvas>
+                </div>
+            </section>
+
+            <!-- Subtema 9 -->
+            <section id="subtema8" class="subtema">
+                <h2>9. Coordenadas polares</h2>
+
+                <p>En coordenadas polares, un punto se escribe como (r, θ):</p>
+                <ul>
+                    <li><strong>r:</strong> distancia al origen.</li>
+                    <li><strong>θ:</strong> ángulo medido desde el eje x positivo.</li>
+                </ul>
+
+                <h3>Conversión polar → cartesiano</h3>
+                <p>x = r cos(θ)</p>
+                <p>y = r sin(θ)</p>
+
+                <h3>Conversión cartesiano → polar</h3>
+                <p>r = √(x² + y²)</p>
+                <p>θ = arctan(y/x)</p>
+
+                <h3>Ejercicio</h3>
+                <p><strong>Ejercicio 9:</strong> Convierte el punto (r = 4, θ = π/6) a coordenadas cartesianas.</p>
+                <button onclick="mostrarResultado(8)">Mostrar resultado</button>
+                <p id="resultado8" class="resultado"></p>
+
+                <!-- Visualizador Tema 9: curva polar r = a + b cos(θ) -->
+                <div class="visualizador-tema">
+                    <h3>Visualizador del tema</h3>
+                    <canvas id="vis2d-9" width="260" height="260"></canvas>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<footer>© 2025 Vectores Interactivo</footer>
+
+<!-- Librerías para el visualizador 3D -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.161.0/examples/js/controls/OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

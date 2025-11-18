@@ -1,0 +1,238 @@
+/* ================== ESTILO GLOBAL ================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #e8f2ff;
+    color: #222;
+}
+
+/* ================== HEADER ================== */
+header {
+    background: linear-gradient(90deg, #003d99, #005ce6);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 26px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+
+/* ================== LAYOUT PRINCIPAL ================== */
+.main-container {
+    display: flex;
+    max-width: 1300px;
+    margin: 25px auto;
+    gap: 20px;
+    padding: 0 10px;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+
+/* ================== MENÚ ================== */
+.menu {
+    width: 270px;
+    background: #dce8ff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu > ul > li > a {
+    display: block;
+    padding: 10px;
+    margin-bottom: 5px;
+    background: #bcd0ff;
+    border-radius: 8px;
+    color: #003d99;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.menu > ul > li > a:hover {
+    background: #8ab0ff;
+    transform: translateX(4px);
+}
+
+/* Submenús */
+.submenu {
+    margin: 10px 0 20px 15px;
+    padding-left: 10px;
+    border-left: 3px solid #005ce6;
+    display: none;
+    animation: appear 0.3s ease-out;
+}
+
+.submenu li a {
+    text-decoration: none;
+    display: block;
+    padding: 6px;
+    border-radius: 6px;
+    margin: 3px 0;
+    transition: 0.25s;
+    color: #003d99;
+    font-weight: normal;
+}
+
+.submenu li a:hover {
+    background: #c6d9ff;
+    transform: translateX(4px);
+}
+
+/* Animación suave para submenús */
+@keyframes appear {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================== CONTENIDO ================== */
+.contenido {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.subtema {
+    display: none;
+}
+
+h2 {
+    color: #003d99;
+    margin-top: 0;
+}
+
+h3 {
+    color: #0047b3;
+}
+
+/* Botones generales */
+button {
+    padding: 9px 15px;
+    background: #005ce6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25s;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #0047b3;
+    transform: scale(1.05);
+}
+
+/* Resultado de ejercicios */
+.resultado {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #0047b3;
+    font-size: 16px;
+}
+
+/* ================== VISUALIZADOR POR TEMA ================== */
+.visualizador-tema {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f0f4ff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.vis-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.vis-button {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 14px;
+    background: #bcd0ff;
+    color: #003d99;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s;
+    font-weight: 600;
+}
+
+.vis-button:hover {
+    background: #8ab0ff;
+}
+
+.vis-button.active {
+    background: #005ce6;
+    color: #fff;
+}
+
+/* Canvas 2D y contenedores 3D */
+canvas[id^="vis2d-"],
+.vis3d {
+    width: 100%;
+    border-radius: 10px;
+    background: #d1e0ff;
+    margin-top: 5px;
+}
+
+canvas[id^="vis2d-"] {
+    height: auto;
+}
+
+.vis3d {
+    height: 260px;
+    overflow: hidden;
+}
+
+/* ================== FOOTER ================== */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #003d99;
+    color: white;
+    margin-top: 25px;
+    font-size: 14px;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.25);
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 950px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+        position: relative;
+    }
+
+    .content-wrapper {
+        flex-direction: column;
+    }
+}
